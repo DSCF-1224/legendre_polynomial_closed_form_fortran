@@ -21,7 +21,7 @@ do for [degree = 2:${MAXVAL_DEGREE_REAL_PRIME(REAL_KIND)}$] {
 
     set title sprintf('precision: REAL${REAL_KIND}$ / degree: %2.2d', degree)
     set cblabel sprintf("index of the interval")
-    set cbrange [1:degree]
+    set cbrange [0:degree]
 
 
     set ylabel 'x'

@@ -91,11 +91,18 @@ program ${PROGRAM_NAME}$
     )
     #:del RANGE
 
-    if ( .not. all( ieee_is_nan( x          (:,:,:) ) ) ) error stop
-    if ( .not. all( ieee_is_nan( actual_${P_N_SELECTABLE_INTERFACE}$ (:,:,:) ) ) ) error stop
-
 
     do degree = minval_degree, maxval_degree
+
+      #:set RANGE = '( : , : , minval_degree : degree )'
+      x          ${RANGE}$ = ieee_value(0.0_real${REAL_KIND}$, ieee_signaling_nan)
+      actual_${P_N_SELECTABLE_INTERFACE}$ ${RANGE}$ = ieee_value(0.0_real${REAL_KIND}$, ieee_signaling_nan)
+
+
+      if ( .not. all( ieee_is_nan( x          ${RANGE}$ ) ) ) error stop
+      if ( .not. all( ieee_is_nan( actual_${P_N_SELECTABLE_INTERFACE}$ ${RANGE}$ ) ) ) error stop
+      #:del RANGE
+
 
       call get_zero_interval( &!
         n       = degree , &!

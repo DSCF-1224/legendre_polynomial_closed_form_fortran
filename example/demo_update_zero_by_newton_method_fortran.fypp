@@ -168,33 +168,32 @@ program ${PROGRAM_NAME}$
       #:set RANGE = '( n, :, minval_degree:degree )'
       block
 
-        integer(int32) :: n, n_at_exit
+        integer(int32), parameter :: minval_n = 1_int32
+
+        integer(int32) :: n, num_rows
 
 
-        n_at_exit = num_iterations
+        num_rows = num_iterations
 
 
-        do n = 1_int32, num_iterations
-        associate( target_x => x${RANGE}$ )
+        do n = minval_n, num_iterations
 
-          if ( all( ieee_is_nan( target_x(:,:) ) ) ) then
-            n_at_exit = n; exit
+          if ( all( ieee_is_nan( x${RANGE}$ ) ) ) then
+            num_rows = n - 1_int32; exit
           end if
 
-          write( unit = save_unit, fmt = * ) target_x(:,:)
-
-        end associate
         end do
+
+
+        do n = minval_n, num_rows
+          write( unit = save_unit, fmt = * ) x${RANGE}$
+        end do
+
 
         write( unit = save_unit, fmt = * ) ! BLANK LINE
 
 
-        if (n_at_exit /= num_iterations) then
-          n_at_exit = n_at_exit - 1_int32
-        end if
-
-
-        do n = 1_int32, n_at_exit
+        do n = minval_n, num_rows
           write( unit = save_unit, fmt = * ) actual_${P_N_SELECTABLE_INTERFACE}$${RANGE}$
         end do
 
